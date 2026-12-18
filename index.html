@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow | Organiza tu tiempo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="personalizacion.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">T</span><span>TaskFlow</span></div>
+      <p class="side-label">MENÚ PRINCIPAL</p>
+      <nav class="navigation">
+        <a class="nav-link active" href="#dashboard">▦ <span>Panel principal</span></a>
+        <a class="nav-link" href="#notificationsSection">♢ <span>Notificaciones</span></a>
+        <a class="nav-link" href="#calendarSection">▦ <span>Calendario</span></a>
+        <a class="nav-link" href="#tasksSection">☷ <span>Mis tareas</span></a>
+        <button class="nav-link nav-action" id="openSettingsButton">⚙ <span>Configuración</span></button>
+        <button class="nav-link nav-action" id="openAboutButton">ⓘ <span>Acerca de</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-note">
+          <span class="note-icon">✦</span>
+          <p>Pequeños pasos cada día crean grandes resultados.</p>
+        </div>
+        <p class="side-footer">TASKFLOW · ORGANIZA TU TIEMPO</p>
+      </div>
+    </aside>
+
+    <main class="main-content" id="dashboard">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow" id="today">TU ESPACIO DE ORGANIZACIÓN</p>
+          <h1>Hola, <span id="welcomeName">Estudiante</span> 👋</h1>
+          <p class="subtitle">Organiza tus actividades y alcanza tus objetivos.</p>
+        </div>
+        <div class="top-actions">
+          <button class="profile-button" id="openProfileButton" title="Editar perfil">
+            <span class="profile-avatar" id="profileAvatar">E</span>
+            <span id="profileButtonName">Estudiante</span>
+          </button>
+          <button class="primary-button" id="openModalButton">＋ Nueva tarea</button>
+        </div>
+      </header>
+
+      <section class="stats-grid">
+        <article class="stat-card">
+          <span class="stat-label">Total de tareas</span>
+          <strong id="totalTasks">0</strong>
+          <span class="stat-caption">Tareas registradas</span>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Pendientes</span>
+          <strong id="pendingTasks">0</strong>
+          <span class="stat-caption">Por completar</span>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Completadas</span>
+          <strong id="completedTasks">0</strong>
+          <span class="stat-caption">Objetivos alcanzados</span>
+        </article>
+        <article class="stat-card progress-card">
+          <span class="stat-label">Progreso general</span>
+          <strong id="progressNumber">0%</strong>
+          <div class="progress-track"><div id="progressBar"></div></div>
+          <span class="stat-caption">Tu avance actual</span>
+        </article>
+      </section>
+
+      <section class="notifications-section" id="notificationsSection">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">MANTENTE AL DÍA</p>
+            <h2>Centro de notificaciones</h2>
+            <p class="section-description">Revisa las tareas que necesitan tu atención.</p>
+          </div>
+          <span class="notification-counter" id="notificationCounter">0 avisos</span>
+        </div>
+        <div class="notification-list" id="notificationList"></div>
+      </section>
+
+      <section class="calendar-section" id="calendarSection">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">PLANIFICACIÓN</p>
+            <h2>Calendario</h2>
+            <p class="section-description">Consulta tus tareas según la fecha.</p>
+          </div>
+          <div class="calendar-controls">
+            <button class="calendar-arrow" id="prevMonth" aria-label="Mes anterior">‹</button>
+            <strong id="monthLabel">Mes</strong>
+            <button class="calendar-arrow" id="nextMonth" aria-label="Mes siguiente">›</button>
+          </div>
+        </div>
+        <div class="calendar-card">
+          <div class="calendar-weekdays">
+            <span>Lun</span><span>Mar</span><span>Mié</span>
+            <span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span>
+          </div>
+          <div class="calendar-days" id="calendarDays"></div>
+          <div class="calendar-legend">
+            <span><i class="legend-dot"></i> Día con tareas</span>
+            <span><i class="legend-today"></i> Hoy</span>
+          </div>
+        </div>
+        <div class="selected-date-panel">
+          <div class="selected-date-heading">
+            <div>
+              <p class="eyebrow">AGENDA DEL DÍA</p>
+              <h3 id="selectedDateLabel">Tareas de hoy</h3>
+            </div>
+            <span class="task-count" id="selectedTaskCount">0 tareas</span>
+          </div>
+          <div id="selectedDateTasks" class="selected-date-tasks">
+            <p class="empty-message">Selecciona un día para consultar tus tareas.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="tasks-section" id="tasksSection">
+        <div class="section-heading task-heading">
+          <div>
+            <p class="eyebrow">ORGANIZA TU TRABAJO</p>
+            <h2>Mis tareas</h2>
+            <p class="section-description">Administra todas tus actividades desde aquí.</p>
+          </div>
+          <input type="search" id="searchTasks" class="search-input" placeholder="Buscar tarea...">
+        </div>
+        <div class="filter-row">
+          <div class="filters">
+            <button class="filter-button active" data-filter="all">Todas</button>
+            <button class="filter-button" data-filter="pending">Pendientes</button>
+            <button class="filter-button" data-filter="completed">Completadas</button>
+          </div>
+        </div>
+        <div id="taskList" class="task-list"></div>
+      </section>
+
+      <footer class="page-footer">TaskFlow · Cada tarea es un paso hacia tu objetivo.</footer>
+    </main>
+  </div>
+
+  <!-- Ventana de tareas -->
+  <div class="modal-overlay" id="taskModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow">GESTIÓN DE ACTIVIDADES</p>
+          <h2 id="modalTitle">Nueva tarea</h2>
+        </div>
+        <button class="close-button" id="closeModalButton">×</button>
+      </div>
+      <form id="taskForm">
+        <label for="taskTitle">Título de la tarea</label>
+        <input id="taskTitle" type="text" placeholder="Ej. Terminar proyecto" maxlength="100" required>
+        <label for="taskDescription">Descripción</label>
+        <textarea id="taskDescription" rows="3" placeholder="Agrega algunos detalles..."></textarea>
+        <label for="taskDate">Fecha de entrega</label>
+        <input id="taskDate" type="date" required>
+        <label for="taskPriority">Prioridad</label>
+        <select id="taskPriority">
+          <option value="low">Baja</option>
+          <option value="medium" selected>Media</option>
+          <option value="high">Alta</option>
+        </select>
+        <div class="modal-actions">
+          <button type="button" class="secondary-button" id="cancelModalButton">Cancelar</button>
+          <button type="submit" class="primary-button" id="saveTaskButton">Guardar tarea</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Ventana de perfil -->
+  <div class="modal-overlay" id="profileModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow">TU CUENTA</p>
+          <h2>Mi perfil</h2>
+        </div>
+        <button class="close-button" data-close="profileModal">×</button>
+      </div>
+      <form id="profileForm">
+        <div class="profile-preview">
+          <span class="profile-avatar large" id="profilePreviewAvatar">E</span>
+          <p>Personaliza tu espacio de trabajo.</p>
+        </div>
+        <label for="profileName">¿Cómo te llamas?</label>
+        <input id="profileName" type="text" maxlength="35" placeholder="Escribe tu nombre" required>
+        <div class="modal-actions">
+          <button type="button" class="secondary-button" data-close="profileModal">Cancelar</button>
+          <button type="submit" class="primary-button">Guardar perfil</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Ventana de configuración -->
+  <div class="modal-overlay" id="settingsModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow">PERSONALIZA TU EXPERIENCIA</p>
+          <h2>Configuración</h2>
+        </div>
+        <button class="close-button" data-close="settingsModal">×</button>
+      </div>
+      <div class="setting-row"><div><strong>Personalizar apariencia</strong><p>Elige temas, colores y estilos.</p></div><button type="button" class="small-button" id="openCustomizerButton">Personalizar</button></div>
+      <div class="setting-row">
+        <div>
+          <strong>Modo oscuro</strong>
+          <p>Cambia la apariencia de TaskFlow.</p>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="darkModeToggle">
+          <span class="switch-slider"></span>
+        </label>
+      </div>
+      <div class="setting-row">
+        <div>
+          <strong>Nombre del perfil</strong>
+          <p id="settingsProfileName">Estudiante</p>
+        </div>
+        <button class="small-button" id="settingsEditProfile">Editar</button>
+      </div>
+      <div class="modal-actions">
+        <button class="primary-button" data-close="settingsModal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ventana acerca de -->
+  <div class="modal-overlay" id="aboutModal">
+    <div class="modal about-modal">
+      <div class="about-logo">T</div>
+      <p class="eyebrow">CONOCE TU HERRAMIENTA</p>
+      <h2>Acerca de TaskFlow</h2>
+      <p class="about-description">
+        TaskFlow es una aplicación web diseñada para ayudar a los estudiantes
+        a organizar sus actividades académicas, administrar sus fechas de entrega
+        y visualizar su progreso.
+      </p>
+      <div class="about-feature"><span>✓</span> Administración de tareas</div>
+      <div class="about-feature"><span>✓</span> Calendario interactivo</div>
+      <div class="about-feature"><span>✓</span> Centro de notificaciones</div>
+      <div class="about-feature"><span>✓</span> Estadísticas de progreso</div>
+      <div class="about-feature"><span>✓</span> Preferencias personalizables</div>
+      <p class="about-version">TASKFLOW · VERSIÓN 3.0</p>
+      <button class="primary-button full-button" data-close="aboutModal">Cerrar</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="personalizacion.js"></script>
+</body>
+</html>
